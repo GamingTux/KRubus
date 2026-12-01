@@ -1,0 +1,23 @@
+Architectures: arm64
+Codename: trixie
+Components: main
+Date: Tue, 01 Dec 2026 22:08:01 +0000
+Label: KRubus
+Origin: KRubus
+Suite: trixie
+MD5Sum:
+ 314266a4aa2d80b9603d6b4e6a544f17              136 Release
+ 5032228ac27375f2a7889424a8bd298f          2171012 main/binary-arm64/Packages
+ af047a5b07661ee63584bb3c06f827e4           493863 main/binary-arm64/Packages.gz
+SHA1:
+ 2f76508b46e13bd23afc3fbe372a35e3fcde70d7              136 Release
+ 620b8a750c5ae64f46053fdffde6dce6c7278df5          2171012 main/binary-arm64/Packages
+ ad6587937c5c1200c188eada561403b6f9163661           493863 main/binary-arm64/Packages.gz
+SHA256:
+ 983910f6cd51b2d2e49c1729b1addb9ec4650d004db5fd5e670b08f4401145ba              136 Release
+ fcf50fed89852f38e02a5872f55caddc110f4c0a5b185991b708ebf1b95cb1dd          2171012 main/binary-arm64/Packages
+ f2bdff3340440f4dee81534160a9f0b786f8b79b5d7b5d8d7e90e95e08b0d893           493863 main/binary-arm64/Packages.gz
+SHA512:
+ c58442d070cc1df387cb57eb6334901798cb1089e692e24aee6b8a9e2e09f208060f58a85f6532f16f1208c7ecabec10df3672e7e7c87f1e4762b0901df334fb              136 Release
+ 20ce9634f9c3cf7570788b84703728a4ea8874a6aa716d78f8d197f9b2c70699cfccef0e2850ebc4cdd2ddf589d8fc85cfe7218efb7335575d7da64e042da9c6          2171012 main/binary-arm64/Packages
+ 7c4be37954a5b2793aa093128fab3ced3ae904e55e40c425761ff74d42f73d8ca2acd476be516a5e30a81b53e11b10131952e560f973e616ea2581fc80264b3b           493863 main/binary-arm64/Packages.gz
