@@ -13,8 +13,8 @@ export DPKG_GENSYMBOLS_CHECK_LEVEL=0
 STRIP_FLAGS="-g -O2 -mbranch-protection=standard"
 # 2. Exaktes Cortex-A76 Target inkl. Crypto/FP16/DotProd/RCPC, ohne alte Pi-3/A53-Errata-NOPs, mit Arm Early-RA & BCM2712 L1/L2 Cache-Geometrie (64KB L1d, 64B Line, 512KB L2)
 ARCH_FLAGS="-mcpu=cortex-a76+crypto -mtune=cortex-a76 -mno-fix-cortex-a53-835769 -mno-fix-cortex-a53-843419 -mbranch-protection=none -mno-outline-atomics -mearly-ra=all --param l1-cache-size=64 --param l1-cache-line-size=64 --param l2-cache-size=512"
-# 3. Maximale Code-Gen-, Inlining-, IEEE-sichere FP-SIMD- (-fno-math-errno -fno-trapping-math -ffp-contract=fast), Prefetch-, Loop-Nest- & Polyhedral-Optimierung (Graphite)
-OPT_FLAGS="-O3 -ftree-vectorize -fvect-cost-model=dynamic -fomit-frame-pointer -fno-semantic-interposition -fno-math-errno -fno-trapping-math -ffp-contract=fast -fprefetch-loop-arrays -floop-interchange -floop-unroll-and-jam -fpeel-loops -funroll-loops -ftracer -fgraphite-identity -floop-nest-optimize -Wno-error=array-bounds -Wno-error=stringop-overflow -Wno-error=maybe-uninitialized -g0"
+# 3. Maximale Code-Gen-, Inlining-, IEEE-sichere FP-SIMD- (-fno-math-errno -fno-trapping-math -ffp-contract=fast), Prefetch- & Loop-Optimierung (ohne GCC-Graphite/ISL wegen stiller Miscompilations wie mpg123 tabinit.c)
+OPT_FLAGS="-O3 -ftree-vectorize -fvect-cost-model=dynamic -fomit-frame-pointer -fno-semantic-interposition -fno-math-errno -fno-trapping-math -ffp-contract=fast -fprefetch-loop-arrays -fpeel-loops -funroll-loops -ftracer -Wno-error=array-bounds -Wno-error=stringop-overflow -Wno-error=maybe-uninitialized -g0"
 SAFE_OPT_FLAGS="-O2 -ftree-vectorize -fvect-cost-model=dynamic -fomit-frame-pointer -fno-math-errno -fno-trapping-math -ffp-contract=fast -Wno-error=array-bounds -Wno-error=stringop-overflow -Wno-error=maybe-uninitialized -g0"
 # 4. Vollständige Link-Time Optimization & 16K-Hardware-Page-Alignment für den rpi-2712 Kernel
 LTO_FLAGS="-flto=auto -ffat-lto-objects -fuse-linker-plugin -fdevirtualize-at-ltrans"
@@ -302,7 +302,7 @@ while IFS= read -r -u 3 line || [[ -n "$line" ]]; do
   LOG_FILE="/tmp/build-${pkg}.log"
   : > "$LOG_FILE"
 
-  # 1. Maximales Performance-Profil (-O3 + Graphite + Loop-Nest + LTO für alle Pakete; automatischer Fallback greift bei Inline-ASM-Konflikten)
+  # 1. Maximales Performance-Profil (-O3 + Vectorize + LTO für alle Pakete; automatischer Fallback greift bei Inline-ASM-Konflikten)
   OPT_LEVEL="-O3+LTO"
   USE_LTO=1
   export DEB_CFLAGS_MAINT_STRIP="$STRIP_FLAGS"
@@ -355,7 +355,7 @@ while IFS= read -r -u 3 line || [[ -n "$line" ]]; do
       export DEB_LDFLAGS_MAINT_APPEND="$PKG_LINK_FLAGS"
       ;;
     xz-utils|tar|re2|gmp|libxcrypt|nettle|gnutls28|openssl|gnupg2|openssh|highway|icu|glib2.0|util-linux|coreutils|bash|dpkg|apt|e2fsprogs|udisks2|libblockdev|xorg-server|mesa|xwayland|librsvg|poppler|djvulibre|aom|svt-av1|jpeg-xl|libplacebo|alsa-lib|pulseaudio|pipewire|wireplumber|gstreamer1.0|gst-plugins-base1.0|gst-plugins-good1.0|gst-plugins-bad1.0|gst-plugins-ugly1.0|gst-libav1.0|ffmpeg|mpv|vlc|gtk+3.0|gtk4|python3.13|btop|libcamera|rpicam-apps|vulkan-loader|glslang|spirv-tools|shaderc|qt6-*|kf6-*|kwin|plasma-*|libplasma|breeze*|dolphin|konsole|kate|gwenview|okular|ark|kde-*|haruna|elisa-player|kolourpaint|partitionmanager)
-      # Aus LMPE bekannte Pakete mit Inline-ASM, Rust oder Linker-Version-Scripts direkt ohne LTO-Umweg mit vollem -O3+Graphite bauen
+      # Aus LMPE bekannte Pakete mit Inline-ASM, Rust oder Linker-Version-Scripts direkt ohne LTO-Umweg mit vollem -O3 bauen
       USE_LTO=0
       OPT_LEVEL="-O3"
       export DEB_CFLAGS_MAINT_APPEND="$ARCH_FLAGS $OPT_FLAGS"
@@ -413,7 +413,7 @@ while IFS= read -r -u 3 line || [[ -n "$line" ]]; do
   fi
 
   PKG_VER_SUFFIX="+pi5"
-  [[ "$pkg" == "ksystemstats" ]] && PKG_VER_SUFFIX="+pi5r1"
+  [[ "$pkg" == "ksystemstats" || "$pkg" == "mpg123" ]] && PKG_VER_SUFFIX="+pi5r1"
   TARGET_VER="${UPSTREAM_VER}${PKG_VER_SUFFIX}"
 
   # 3. Prüfen, ob im bestehenden Packages-Index bereits <upstream_version>+pi5 existiert

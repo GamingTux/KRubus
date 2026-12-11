@@ -43,7 +43,7 @@ Booting to a fully interactive desktop in **under 5 seconds**, KRubus delivers w
 
 ### 🚀 Dedicated Cortex-A76 APT Repository (`+pi5`)
 * Over **390 core packages** (including Qt6, KDE Frameworks 6, KWin, Mesa, PipeWire, GStreamer, and FFmpeg) natively built and continuously updated specifically for the **ARMv8.2-A Cortex-A76** core.
-* **Compiler Flags:** Compiled with `-mcpu=cortex-a76+crypto -O3 -flto=auto -ftree-vectorize -floop-interchange -floop-nest-optimize -mearly-ra=all` and exact BCM2712 cache geometry parameters (64 KB L1, 512 KB L2).
+* **Compiler Flags:** Compiled with `-mcpu=cortex-a76+crypto -O3 -flto=auto -ftree-vectorize -mearly-ra=all` and exact BCM2712 cache geometry parameters (64 KB L1, 512 KB L2).
 * **Stripped Bloat:** Legacy Armv7/Cortex-A53 errata workarounds and PAC/BTI penalties completely removed for maximum instructions per cycle (IPC).
 * **Web Catalog:** Search and inspect every package in the live repository catalog at [gamingtux.github.io/KRubus](https://gamingtux.github.io/KRubus/).
 
@@ -146,8 +146,8 @@ All packages in the KRubus APT repository are compiled with uncompromising, hard
 
 # Optimization & Code Generation
 -O3 -ftree-vectorize -fvect-cost-model=dynamic -fomit-frame-pointer -fno-semantic-interposition \
--fno-math-errno -fno-trapping-math -ffp-contract=fast -fprefetch-loop-arrays -floop-interchange \
--floop-unroll-and-jam -fpeel-loops -funroll-loops -ftracer -fgraphite-identity -floop-nest-optimize -g0
+-fno-math-errno -fno-trapping-math -ffp-contract=fast -fprefetch-loop-arrays \
+-fpeel-loops -funroll-loops -ftracer -g0
 
 # Link-Time Optimization & 16K Page Alignments
 -flto=auto -ffat-lto-objects -fuse-linker-plugin -fdevirtualize-at-ltrans \
